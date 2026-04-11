@@ -1,22 +1,21 @@
+---
 #---------------------------------------------------#
 ## 配置文件需要放置在 $HOME/.config/clash/config.yaml
-#
+# 纯本地化，不依赖任何远程规则
 # By：Kerronex
 # 最后一次更新：2023.11.5
 #---------------------------------------------------#
 
-
 port: 1090
 socks-port: 1080
 allow-lan: true
-bind-address: "*"
+bind-address: '*'
 
 mode: rule
 log-level: silent
 
 external-controller: 127.0.0.1:9900
-secret: "o4UJC!cq2fP62E"
-
+secret: 'o4UJC!cq2fP62E'
 
 dns:
   enable: true
@@ -132,7 +131,6 @@ tun:
     - tcp://8.8.8.8:53
     - tcp://8.8.4.4:53
 
-
 proxy-groups:
   - name: 节点选择
     type: select
@@ -181,7 +179,6 @@ proxy-groups:
       - 节点选择
     icon: https://raw.githubusercontent.com/Semporia/Hand-Painted-icon/master/Universal/Netflix.png
 
-
   - name: 香港节点
     type: select
     proxies: null
@@ -222,7 +219,7 @@ proxy-groups:
 proxy-providers:
   SF:
     type: http
-    url: "https://&flag=clash"
+    url: 'https://&flag=clash'
     path: ./conf/yuyan.yaml
     interval: 28800
     health-check:
@@ -1620,7 +1617,7 @@ rules:
   - DOMAIN-SUFFIX,vimeo.com,节点选择
   - DOMAIN-SUFFIX,vine.co,节点选择
   - DOMAIN-SUFFIX,vox-cdn.com,节点选择
-  
+
   # 本碎片只包含常见广告关键字、广告联盟。无副作用，放心使用
   - DOMAIN-KEYWORD,admarvel,REJECT
   - DOMAIN-KEYWORD,admaster,REJECT
@@ -2217,7 +2214,6 @@ rules:
   - DOMAIN-SUFFIX,go.10086.cn,REJECT
   - DOMAIN-SUFFIX,hivedata.cc,REJECT
   - DOMAIN-SUFFIX,navi.gd.chinamobile.com,REJECT
-
 
   # 包含常用应用的各种去广告规则。
   # 可能有轻微副作用，可放心使用。（如果网站功能和广告冲突，会删掉去广告规则）
@@ -3302,7 +3298,7 @@ rules:
   - DOMAIN-SUFFIX,tralog.ganji.com,REJECT
   - DOMAIN-SUFFIX,up.qingdaonews.com,REJECT
   - DOMAIN-SUFFIX,vaserviece.10jqka.com.cn,REJECT
-  
+
   - GEOIP,LAN,DIRECT,no-resolve
   - GEOIP,CN,DIRECT,no-resolve
   - MATCH,节点选择
