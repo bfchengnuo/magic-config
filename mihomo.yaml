@@ -63,6 +63,14 @@ proxy-providers:
 # **=============================== 节点信息 ===============================**
 proxies:
   - { name: DIRECTLY, type: direct, udp: true }
+  - name: VPS出口
+    type: ss
+    server: 23.238.10.180
+    port: 43867
+    cipher: aes-128-gcm
+    password: "填入服务器上读取的密码"
+    udp: false
+    dialer-proxy: "Proxy"
 
 # **=============================== DNS 配置 ===============================**
 # DNS 解析配置，决定了域名解析方式和缓存策略
@@ -273,16 +281,6 @@ proxy-groups:
       - AI_稳定节点
     url: http://www.gstatic.com/generate_204
     icon: "https://github.com/DustinWin/ruleset_geodata/releases/download/icons/ai.png"
-
-  - name: VPS出口
-    type: ss
-    server: 23.238.10.180
-    port: 43867
-    cipher: aes-128-gcm
-    password: "填入服务器上读取的密码"
-    udp: false
-    dialer-proxy: "Proxy"
-
 
   # --- 地区故障转移组（fallback） ---
   - name: 香港故转
