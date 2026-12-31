@@ -266,6 +266,24 @@ proxy-groups:
     filter: '(?i)(🇺🇸|美国|\bUS\b|United\s?States|America)'
     icon: "https://github.com/DustinWin/ruleset_geodata/releases/download/icons/ai.png"
 
+  - name: AI最终出口
+    type: select
+    proxies:
+      - VPS出口
+      - AI_稳定节点
+    url: http://www.gstatic.com/generate_204
+    icon: "https://github.com/DustinWin/ruleset_geodata/releases/download/icons/ai.png"
+
+  - name: VPS出口
+    type: ss
+    server: 23.238.10.180
+    port: 43867
+    cipher: aes-128-gcm
+    password: "填入服务器上读取的密码"
+    udp: false
+    dialer-proxy: "Proxy"
+
+
   # --- 地区故障转移组（fallback） ---
   - name: 香港故转
     type: fallback
@@ -481,9 +499,9 @@ rules:
   - GEOSITE,category-public-tracker,DIRECT
   - RULE-SET,trackerslist,Trackerslist
 
-  # 5. --- AI 专属分流（全部指向 AI_稳定节点） ---
-  - GEOSITE,category-ai-!cn,AI_稳定节点
-  - RULE-SET,ai,AI_稳定节点
+  # 5. --- AI 专属分流（全部指向 AI最终出口） ---
+  - GEOSITE,category-ai-!cn,AI最终出口
+  - RULE-SET,ai,AI最终出口
 
   # 6. --- Telegram、YouTube 与测速专项分流 ---
   - PROCESS-NAME-REGEX,.*telegram.*,Proxy
